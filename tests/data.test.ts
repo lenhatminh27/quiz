@@ -5,7 +5,7 @@ import { matches, topicsOf } from '../src/lib/session';
 import { review } from '../src/lib/srs';
 import { mergeBackup } from '../src/lib/store';
 import { gradeText } from '../src/lib/text';
-import { addTopics, seedDecks } from '../src/seed';
+import { addTopics, fixAnswers, seedDecks } from '../src/seed';
 
 const NOW = new Date(2026, 0, 10, 9).getTime();
 const deck = seedDecks()[0];
@@ -57,6 +57,13 @@ describe('chủ đề và bộ lọc', () => {
     const [a, b] = addTopics([{ ...deck, cards: [{ ...old, term: 'đã sửa' }] }, mine]);
     expect(a.cards).toEqual([{ ...old, term: 'đã sửa', topic }]);
     expect(b).toBe(mine);
+  });
+  it('cập nhật đáp án mà giữ thẻ đã sửa, đã thêm và tên bộ', () => {
+    const [a, b] = deck.cards, own = newCard({ term: 'thẻ của tôi', def: 'x' });
+    const stale = { ...a, def: a.wrong![0], also: [a.def], wrong: a.wrong!.slice(1), term: 'câu đã sửa chữ' };
+    const edited = { ...b, wrong: ['phương án tự viết'] };
+    const [out] = fixAnswers([{ ...deck, name: 'Tên mới', cards: [stale, edited, own] }], NOW);
+    expect(out).toEqual({ ...deck, name: 'Tên mới', updatedAt: NOW, cards: [{ ...a, term: 'câu đã sửa chữ' }, edited, own] });
   });
   it('lọc theo tiến độ và dấu sao', () => {
     const c = deck.cards[0], bad = { [c.id]: review(undefined, false, NOW) }, good = { [c.id]: review(undefined, true, NOW) };

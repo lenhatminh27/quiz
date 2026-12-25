@@ -24,12 +24,12 @@
   {
    "id": "tieu-hoa-16",
    "term": "Ung thư di căn gan điển hình có đặc điểm",
-   "def": "Thường nhiều khối, đa kích thước và đa hình thái",
+   "def": "Siêu âm có thể xác định nguồn gốc của di căn dựa vào cấu trúc âm của khối",
    "alts": [],
-   "cloze": "Ung thư di căn gan điển hình thường {{nhiều khối}}, đa {{kích thước}} và đa hình thái.",
+   "cloze": "Ung thư di căn gan: siêu âm có thể xác định {{nguồn gốc}} của di căn dựa vào {{cấu trúc âm}} của khối.",
    "wrong": [
-    "Siêu âm có thể xác định nguồn gốc của di căn dựa vào cấu trúc âm của khối",
     "Thường thấy xâm lấn huyết khối tĩnh mạch cửa",
+    "Thường nhiều khối, đa kích thước và đa hình thái",
     "Gan to không đều"
    ],
    "order": [
@@ -43,15 +43,13 @@
   {
    "id": "tieu-hoa-20",
    "term": "Áp xe gan do vi khuẩn điển hình có đặc điểm",
-   "def": "Là khối giảm âm có vỏ tăng âm dày",
+   "def": "Trên CLVT là khối giảm tỷ trọng, có vỏ ngấm thuốc mạnh",
    "alts": [],
    "cloze": "Áp xe gan do vi khuẩn trên CLVT là khối {{giảm tỷ trọng|giảm tỉ trọng}}, có vỏ {{ngấm thuốc mạnh|ngấm thuốc}}.",
    "wrong": [
+    "Là khối giảm âm có vỏ tăng âm dày",
     "Chọc hút có mủ chocolat",
     "Thường thấy ở vùng ngoại vi gan"
-   ],
-   "also": [
-    "Trên CLVT là khối giảm tỷ trọng, có vỏ ngấm thuốc mạnh"
    ],
    "order": [
     "Là khối giảm âm có vỏ tăng âm dày",
@@ -66,12 +64,10 @@
    "term": "Nang gan điển hình có đặc điểm trên siêu âm là",
    "def": "Khối rỗng âm",
    "alts": [],
-   "cloze": "Trên siêu âm, nang gan điển hình là khối {{rỗng âm}}, có {{tăng sáng}} phía sau.",
+   "cloze": "Trên siêu âm, nang gan điển hình là khối {{rỗng âm}}.",
    "wrong": [
     "Nằm cạnh đường mật trong gan",
-    "Thành dày đều"
-   ],
-   "also": [
+    "Thành dày đều",
     "Tăng sáng phía sau"
    ],
    "order": [
@@ -85,14 +81,12 @@
   {
    "id": "tieu-hoa-26",
    "term": "Phì đại nốt khu trú điển hình có đặc điểm",
-   "def": "Siêu âm: khối thường đồng âm, có sẹo sao trung tâm",
+   "def": "Doppler: có tín hiệu động mạch ở vùng trung tâm khối",
    "alts": [],
    "cloze": "Phì đại nốt khu trú trên Doppler: có tín hiệu {{động mạch}} ở vùng {{trung tâm}} khối.",
    "wrong": [
-    "CLVT: khối ngấm thuốc mạnh và đồng nhất ở thì tĩnh mạch"
-   ],
-   "also": [
-    "Doppler: có tín hiệu động mạch ở vùng trung tâm khối",
+    "Siêu âm: khối thường đồng âm, có sẹo sao trung tâm",
+    "CLVT: khối ngấm thuốc mạnh và đồng nhất ở thì tĩnh mạch",
     "CHT: khối đồng tín hiệu trên T1, đồng và tăng nhẹ trên T2, và ngấm thuốc đối quang từ trên T1 tương tự như trên CLVT"
    ],
    "order": [
@@ -106,14 +100,12 @@
   {
    "id": "tieu-hoa-36",
    "term": "Cấu trúc âm của một tổn thương khu trú trong nhu mô gan",
-   "def": "Cấu trúc giảm âm là một vùng ít âm hơn so với nhu mô lành xung quanh",
+   "def": "Cấu trúc đồng âm là một vùng mà mật độ tổ chức tổn thương như vùng gan lành",
    "alts": [],
    "cloze": "Cấu trúc {{đồng âm}} là một vùng mà mật độ tổ chức tổn thương như vùng gan lành.",
    "wrong": [
-    "Cấu trúc tăng âm là một vùng tăng mật độ tổ chức gan hơn so với mật độ tổ chức tạng kế cận (thận, lách, tụy)"
-   ],
-   "also": [
-    "Cấu trúc đồng âm là một vùng mà mật độ tổ chức tổn thương như vùng gan lành",
+    "Cấu trúc tăng âm là một vùng tăng mật độ tổ chức gan hơn so với mật độ tổ chức tạng kế cận (thận, lách, tụy)",
+    "Cấu trúc giảm âm là một vùng ít âm hơn so với nhu mô lành xung quanh",
     "Cấu trúc rỗng âm là vùng tổ chức mà sóng âm truyền qua hoàn toàn"
    ],
    "order": [
@@ -127,15 +119,13 @@
   {
    "id": "tieu-hoa-37",
    "term": "U tuyến (adenoma) của gan điển hình có đặc điểm",
-   "def": "Khối dễ bị hoại tử hoặc chảy máu bên trong",
+   "def": "Thường gặp ở phụ nữ ở độ tuổi sinh đẻ",
    "alts": [],
    "cloze": "U tuyến (adenoma) của gan thường gặp ở {{phụ nữ}} ở độ tuổi {{sinh đẻ}}.",
    "wrong": [
+    "Khối dễ bị hoại tử hoặc chảy máu bên trong",
     "CLVT là khối chỉ ngấm thuốc ngoại vi",
     "Có thể vỡ vào đường mật gây chảy máu đường mật"
-   ],
-   "also": [
-    "Thường gặp ở phụ nữ ở độ tuổi sinh đẻ"
    ],
    "order": [
     "Khối dễ bị hoại tử hoặc chảy máu bên trong",
@@ -153,9 +143,7 @@
    "cloze": "Khối thấy trên siêu âm gợi ý ung thư gan nguyên phát khi {{alpha foetoprotein|alpha fetoprotein|alpha-fetoprotein|AFP}} tăng cao.",
    "wrong": [
     "Bệnh cảnh gan lách to",
-    "Bệnh nhân có tuổi"
-   ],
-   "also": [
+    "Bệnh nhân có tuổi",
     "Bệnh nhân có tiền sử viêm gan"
    ],
    "order": [
@@ -192,11 +180,9 @@
    "alts": [],
    "cloze": "Cắt lớp vi tính gan phân biệt được các cấu trúc nhờ khác biệt về {{tỷ trọng|tỉ trọng}}, đo bằng đơn vị {{Hounsfield|HU|H.U}}.",
    "wrong": [
-    "Tổn thương chảy máu hoặc vôi hóa dễ thấy trên các lớp có tiêm cản quang"
-   ],
-   "also": [
     "Cần chụp phối hợp với uống thuốc cản quang để dễ dàng nhận dạng ống tiêu hóa",
-    "Một khối u gan cần thiết chụp tiêm cản quang ba thì : động mạch, tĩnh mạch và thì muộn"
+    "Một khối u gan cần thiết chụp tiêm cản quang ba thì : động mạch, tĩnh mạch và thì muộn",
+    "Tổn thương chảy máu hoặc vôi hóa dễ thấy trên các lớp có tiêm cản quang"
    ],
    "order": [
     "Phân biệt được các cấu trúc nhờ khác biệt về tỷ trọng (được đo bằng đơn vị Hounsfield: H.U)",
@@ -209,11 +195,11 @@
   {
    "id": "tieu-hoa-46",
    "term": "Siêu âm trên bệnh nhân xơ gan nhằm",
-   "def": "Phát hiện khối trong gan",
+   "def": "Mức độ biến đổi hình thái",
    "alts": [],
    "cloze": "Siêu âm trên bệnh nhân xơ gan nhằm đánh giá mức độ {{biến đổi hình thái}}.",
-   "also": [
-    "Mức độ biến đổi hình thái",
+   "wrong": [
+    "Phát hiện khối trong gan",
     "Mức độ lách to và tăng áp lực tĩnh mạch cửa",
     "Đánh giá đường bờ gan không đều"
    ],
@@ -249,13 +235,11 @@
    "term": "Ung thư gan nguyên phát thể khối điển hình có đặc điểm",
    "def": "Siêu âm là khối có cấu trúc âm thay đổi với viền giảm âm xung quanh",
    "alts": [],
-   "cloze": "Ung thư gan nguyên phát thể khối trên CLVT: ngấm thuốc mạnh ở thì {{động mạch}} và thải thuốc nhanh ở thì {{tĩnh mạch}}.",
+   "cloze": "Ung thư gan nguyên phát thể khối trên siêu âm: cấu trúc âm thay đổi với viền {{giảm âm}} xung quanh.",
    "wrong": [
     "Doppler là khối có tăng tín hiệu mạch với phổ tĩnh mạch ở trung tâm",
+    "CLVT là khối ngấm thuốc mạnh ở thì động mạch và thải thuốc nhanh ở thì tĩnh mạch",
     "Đại thể là khối xâm lấn nhanh do không có vỏ"
-   ],
-   "also": [
-    "CLVT là khối ngấm thuốc mạnh ở thì động mạch và thải thuốc nhanh ở thì tĩnh mạch"
    ],
    "order": [
     "Doppler là khối có tăng tín hiệu mạch với phổ tĩnh mạch ở trung tâm",
@@ -268,11 +252,11 @@
   {
    "id": "tieu-hoa-4",
    "term": "Giun đường mật có thể có những đặc điểm sau",
-   "def": "Là nguyên nhân gây sỏi đường mật",
+   "def": "Hình giun trên siêu âm cắt ngang có hình đường ray đậm âm nằm trong đường mật",
    "alts": [],
-   "cloze": "Giun đường mật là nguyên nhân gây {{sỏi đường mật|sỏi mật|sỏi}}.",
+   "cloze": "Hình giun trên siêu âm cắt ngang có hình {{đường ray}} đậm âm nằm trong đường mật.",
    "wrong": [
-    "Hình giun trên siêu âm cắt ngang có hình đường ray đậm âm nằm trong đường mật",
+    "Là nguyên nhân gây sỏi đường mật",
     "Giun chỉ nằm trong đường mật ngoài gan",
     "Hình giun tăng âm trên siêu âm giống hình hơi đường mật"
    ],
@@ -287,15 +271,13 @@
   {
    "id": "tieu-hoa-11",
    "term": "Phương pháp nào giúp chẩn đoán xác định viêm xơ đường mật",
-   "def": "Chụp cộng hưởng từ đường mật",
+   "def": "Siêu âm",
    "alts": [],
-   "cloze": "Chẩn đoán xác định viêm xơ đường mật: chụp {{cộng hưởng từ|CHT|MRI}} đường mật và chụp đường mật {{cản quang}}.",
+   "cloze": "Phương pháp giúp chẩn đoán xác định viêm xơ đường mật: {{siêu âm}}.",
    "wrong": [
-    "Siêu âm",
+    "Chụp cộng hưởng từ đường mật",
+    "Chụp đường mật cản quang",
     "Cắt lớp vi tính"
-   ],
-   "also": [
-    "Chụp đường mật cản quang"
    ],
    "order": [
     "Siêu âm",
@@ -308,15 +290,13 @@
   {
    "id": "tieu-hoa-13",
    "term": "Bệnh lý nào sau đây nói đến giãn đường mật bẩm sinh",
-   "def": "Nang ống mật chủ",
+   "def": "Bệnh Caroli",
    "alts": [],
-   "cloze": "Bệnh lý nói đến giãn đường mật bẩm sinh: nang {{ống mật chủ}} và bệnh {{Caroli}}.",
+   "cloze": "Bệnh lý nói đến giãn đường mật bẩm sinh: bệnh {{Caroli}}.",
    "wrong": [
+    "Nang ống mật chủ",
     "Nang mật trong gan",
     "Bệnh gan đa nang"
-   ],
-   "also": [
-    "Bệnh Caroli"
    ],
    "order": [
     "Nang ống mật chủ",
@@ -329,15 +309,13 @@
   {
    "id": "tieu-hoa-17",
    "term": "Phương pháp chụp đường mật nào sau đây cần dùng thuốc cản quang đường mật",
-   "def": "Chụp đường mật qua nội soi",
+   "def": "Chụp đường mật qua Kehr",
    "alts": [],
-   "cloze": "Cần dùng thuốc cản quang đường mật: chụp đường mật qua nội soi và chụp đường mật qua {{Kehr}}.",
+   "cloze": "Phương pháp cần dùng thuốc cản quang đường mật: chụp đường mật qua {{Kehr}}.",
    "wrong": [
+    "Chụp đường mật qua nội soi",
     "Chụp cộng hưởng từ đường mật",
     "Chụp cắt lớp vi tính"
-   ],
-   "also": [
-    "Chụp đường mật qua Kehr"
    ],
    "order": [
     "Chụp đường mật qua nội soi",
@@ -350,15 +328,13 @@
   {
    "id": "tieu-hoa-21",
    "term": "Sỏi đường mật trong gan có những dấu hiệu trên siêu âm sau",
-   "def": "Nằm dọc theo khoảng cửa",
+   "def": "Hình đậm âm",
    "alts": [],
-   "cloze": "Trên siêu âm, sỏi đường mật trong gan là hình {{đậm âm}}, nằm dọc theo {{khoảng cửa}}.",
+   "cloze": "Trên siêu âm, sỏi đường mật trong gan là hình {{đậm âm}}.",
    "wrong": [
+    "Nằm dọc theo khoảng cửa",
     "Luôn gây giãn đường mật phía trên",
     "Luôn thấy bóng cản phía sau"
-   ],
-   "also": [
-    "Hình đậm âm"
    ],
    "order": [
     "Nằm dọc theo khoảng cửa",
@@ -373,12 +349,10 @@
    "term": "Phương pháp nào sau đây thường áp dụng trong thăm khám đường mật",
    "def": "Siêu âm",
    "alts": [],
-   "cloze": "Phương pháp thường áp dụng trong thăm khám đường mật: {{siêu âm}} và chụp cắt lớp vi tính.",
+   "cloze": "Phương pháp thường áp dụng trong thăm khám đường mật: {{siêu âm}}.",
    "wrong": [
     "Chụp đường mật qua da",
-    "Chụp đường mật qua nội soi"
-   ],
-   "also": [
+    "Chụp đường mật qua nội soi",
     "Chụp cắt lớp vi tính"
    ],
    "order": [
@@ -392,15 +366,13 @@
   {
    "id": "tieu-hoa-28",
    "term": "Viêm túi mật cấp điển hình có những dấu hiệu siêu âm nào sau đây",
-   "def": "Thành dày trên 4mm",
+   "def": "Dấu hiệu Murphy siêu âm dương tính",
    "alts": [],
-   "cloze": "Viêm túi mật cấp trên siêu âm: thành dày trên {{4mm|4 mm|4}}, dịch mật không trong, dấu hiệu {{Murphy}} siêu âm dương tính.",
+   "cloze": "Viêm túi mật cấp điển hình trên siêu âm: dấu hiệu {{Murphy}} siêu âm {{dương tính}}.",
    "wrong": [
-    "Sỏi kẹt cổ túi mật gây giãn đường mật phía trên túi mật"
-   ],
-   "also": [
-    "Dịch mật không trong",
-    "Dấu hiệu Murphy siêu âm dương tính"
+    "Thành dày trên 4mm",
+    "Sỏi kẹt cổ túi mật gây giãn đường mật phía trên túi mật",
+    "Dịch mật không trong"
    ],
    "order": [
     "Thành dày trên 4mm",
@@ -413,15 +385,13 @@
   {
    "id": "tieu-hoa-29",
    "term": "Đặc điểm đúng của tắc mật thấp do sỏi",
-   "def": "Sỏi có thể là hình đậm âm không có bóng cản",
+   "def": "Sỏi thường thấy ở đoạn ống mật chủ đi qua đầu tụy",
    "alts": [],
    "cloze": "Trong tắc mật thấp do sỏi, sỏi thường thấy ở đoạn ống mật chủ đi qua {{đầu tụy|đầu tuỵ}}.",
    "wrong": [
     "Mức độ giãn đường mật tương ứng với kích thước sỏi",
-    "Sỏi thường phát triển tại chỗ tắc"
-   ],
-   "also": [
-    "Sỏi thường thấy ở đoạn ống mật chủ đi qua đầu tụy"
+    "Sỏi thường phát triển tại chỗ tắc",
+    "Sỏi có thể là hình đậm âm không có bóng cản"
    ],
    "order": [
     "Mức độ giãn đường mật tương ứng với kích thước sỏi",
@@ -434,13 +404,13 @@
   {
    "id": "tieu-hoa-32",
    "term": "Đặc điểm nào sau đây là đúng với đường mật trên siêu âm",
-   "def": "Đường mật ngoài gan luôn nằm trước thân tĩnh mạch cửa",
+   "def": "Túi mật thấy rõ hơn lúc đói vì tránh được thức ăn trong dạ dày-ruột",
    "alts": [],
-   "cloze": "Đường mật ngoài gan luôn nằm {{trước|phía trước}} thân tĩnh mạch cửa.",
+   "cloze": "Túi mật thấy rõ hơn lúc {{đói}} vì tránh được {{thức ăn}} trong dạ dày-ruột.",
    "wrong": [
-    "Túi mật thấy rõ hơn lúc đói vì tránh được thức ăn trong dạ dày-ruột",
     "Bình thường thấy được rõ các nhánh đường mật trong gan",
-    "Ống mật chủ giãn >7mm, chứng tỏ là có bít tắc thấp"
+    "Ống mật chủ giãn >7mm, chứng tỏ là có bít tắc thấp",
+    "Đường mật ngoài gan luôn nằm trước thân tĩnh mạch cửa"
    ],
    "order": [
     "Túi mật thấy rõ hơn lúc đói vì tránh được thức ăn trong dạ dày-ruột",
@@ -455,11 +425,9 @@
    "term": "Sỏi túi mật có những đặc điểm sau",
    "def": "Trên siêu âm là hình đậm âm",
    "alts": [],
-   "cloze": "Sỏi túi mật trên siêu âm là hình {{đậm âm}}, nằm thấp và {{di động}}, là nguyên nhân gây viêm túi mật cấp.",
+   "cloze": "Trên siêu âm, sỏi túi mật là hình {{đậm âm}}.",
    "wrong": [
-    "Chủ yếu là sỏi cản quang có hình vòng tròn đồng tâm"
-   ],
-   "also": [
+    "Chủ yếu là sỏi cản quang có hình vòng tròn đồng tâm",
     "Là nguyên nhân gây viêm túi mật cấp",
     "Nằm thấp và di động"
    ],
@@ -495,13 +463,11 @@
    "term": "Dấu hiệu hình ảnh thường thấy của ung thư đường mật vùng ngã ba (u Klatskin) là",
    "def": "Khối nằm trong đường mật",
    "alts": [],
-   "cloze": "U Klatskin (ung thư đường mật vùng ngã ba): khối nằm trong {{đường mật}} và giãn đường mật {{trong gan}}.",
+   "cloze": "U Klatskin (ung thư đường mật vùng ngã ba): khối nằm trong {{đường mật}}.",
    "wrong": [
     "Túi mật giãn căng",
+    "Giãn đường mật trong gan",
     "Xâm lấn tĩnh mạch cửa"
-   ],
-   "also": [
-    "Giãn đường mật trong gan"
    ],
    "order": [
     "Túi mật giãn căng",
@@ -516,13 +482,11 @@
    "term": "Các kỹ thuật Xquang bụng không chuẩn bị sau đây, kỹ thuật nào được áp dụng để phát hiện hình mức nước hơi trong tắc ruột",
    "def": "Chụp bụng tư thế đứng lấy từ khớp mu",
    "alts": [],
-   "cloze": "Để phát hiện mức nước hơi trong tắc ruột: chụp bụng tư thế {{đứng}} lấy từ khớp mu, hoặc nằm nghiêng {{trái}} với tia X đi ngang.",
+   "cloze": "Để phát hiện mức nước hơi trong tắc ruột: chụp bụng tư thế {{đứng}} lấy từ {{khớp mu}}.",
    "wrong": [
     "Chụp bụng tư thế nằm",
+    "Chụp bụng nằm nghiêng trái với tia X đi ngang",
     "Chụp bụng lấy được vòm hoành"
-   ],
-   "also": [
-    "Chụp bụng nằm nghiêng trái với tia X đi ngang"
    ],
    "order": [
     "Chụp bụng tư thế đứng lấy từ khớp mu",
@@ -535,15 +499,13 @@
   {
    "id": "tieu-hoa-5",
    "term": "Liệt ruột cơ năng có một hoặc những đặc điểm sau",
-   "def": "Không có nguyên nhân gây bít tắc",
+   "def": "Giãn ruột non và đại tràng trên xquang",
    "alts": [],
-   "cloze": "Liệt ruột cơ năng không có nguyên nhân gây {{bít tắc}}; trên Xquang giãn ruột non và {{đại tràng}}.",
+   "cloze": "Liệt ruột cơ năng: giãn {{ruột non}} và {{đại tràng}} trên Xquang.",
    "wrong": [
-    "Chẩn đoán xác định có thể dựa vào chụp khung đại tràng"
-   ],
-   "also": [
+    "Không có nguyên nhân gây bít tắc",
     "Có hình mức nước hơi toàn ổ bụng trên Xquang",
-    "Giãn ruột non và đại tràng trên xquang"
+    "Chẩn đoán xác định có thể dựa vào chụp khung đại tràng"
    ],
    "order": [
     "Không có nguyên nhân gây bít tắc",
@@ -556,15 +518,13 @@
   {
    "id": "tieu-hoa-50",
    "term": "Tắc ruột non do dây dính có những ý đúng sau",
-   "def": "Thường gặp ở những bệnh nhân có tiền sử mổ do viêm nhiễm hoặc sau chấn thương",
+   "def": "Tắc ruột do dây dính là một tình trạng cấp cứu ngoại khoa vì có nguy cơ hoại tử ruột",
    "alts": [],
    "cloze": "Tắc ruột do dây dính là một tình trạng cấp cứu ngoại khoa vì có nguy cơ {{hoại tử ruột|hoại tử}}.",
    "wrong": [
-    "Tắc ruột do dây dính gây nghẽn ruột thường chỉ thấy có hình mức nước hơi phía trên"
-   ],
-   "also": [
-    "Dây dính gây xoắn nghẹt ruột trên xquang có thể thấy quai ruột bị xoắn có hình “móng ngựa” thường mất các nếp niêm mạc",
-    "Tắc ruột do dây dính là một tình trạng cấp cứu ngoại khoa vì có nguy cơ hoại tử ruột"
+    "Thường gặp ở những bệnh nhân có tiền sử mổ do viêm nhiễm hoặc sau chấn thương",
+    "Tắc ruột do dây dính gây nghẽn ruột thường chỉ thấy có hình mức nước hơi phía trên",
+    "Dây dính gây xoắn nghẹt ruột trên xquang có thể thấy quai ruột bị xoắn có hình “móng ngựa” thường mất các nếp niêm mạc"
    ],
    "order": [
     "Thường gặp ở những bệnh nhân có tiền sử mổ do viêm nhiễm hoặc sau chấn thương",
@@ -577,14 +537,12 @@
   {
    "id": "tieu-hoa-10",
    "term": "Hơi tự do trong ổ phúc mạc",
-   "def": "Liềm hơi có thể có mức dịch đi kèm nếu có viêm phúc mạc",
+   "def": "Liềm hơi là hình sáng dưới hoành nằm ở bên phải",
    "alts": [],
-   "cloze": "Liềm hơi có thể có {{mức dịch}} đi kèm nếu có {{viêm phúc mạc}}.",
+   "cloze": "Liềm hơi là hình sáng {{dưới hoành}} nằm ở {{bên phải|phải}}.",
    "wrong": [
     "Liềm hơi không thấy khi có rất nhiều khí trong ổ bụng",
-    "Liềm hơi là hình sáng dưới hoành nằm ở bên phải"
-   ],
-   "also": [
+    "Liềm hơi có thể có mức dịch đi kèm nếu có viêm phúc mạc",
     "Chẩn đoán xác định dựa vào chụp cắt lớp vi tính"
    ],
    "order": [
@@ -598,13 +556,13 @@
   {
    "id": "tieu-hoa-18",
    "term": "Các nguyên nhân thường gặp gây tắc ruột cơ giới ruột non là (TRỪ)",
-   "def": "U thành ruột",
+   "def": "Dính ruột do dây chằng",
    "alts": [],
-   "cloze": "Ý không thuộc nhóm nguyên nhân thường gặp gây tắc ruột cơ giới ruột non: {{u thành ruột}}.",
+   "cloze": "Đáp án ngoại lệ của câu hỏi nguyên nhân thường gặp gây tắc ruột cơ giới ruột non: {{dính ruột}} do dây chằng.",
    "wrong": [
     "Xoắn ruột",
     "Dị vật trong lòng ruột",
-    "Dính ruột do dây chằng"
+    "U thành ruột"
    ],
    "order": [
     "Xoắn ruột",
@@ -636,15 +594,13 @@
   {
    "id": "tieu-hoa-27",
    "term": "Tắc ruột non mức độ nặng phụ thuộc vào",
-   "def": "Nguyên nhân tắc",
+   "def": "Thời gian tắc ruột",
    "alts": [],
-   "cloze": "Tắc ruột non mức độ nặng phụ thuộc vào nguyên nhân tắc, {{vị trí}} tắc và {{thời gian}} tắc ruột.",
+   "cloze": "Tắc ruột non mức độ nặng phụ thuộc vào {{thời gian}} tắc ruột.",
    "wrong": [
-    "Tiền sử tắc ruột"
-   ],
-   "also": [
+    "Nguyên nhân tắc",
     "Vị trí tắc",
-    "Thời gian tắc ruột"
+    "Tiền sử tắc ruột"
    ],
    "order": [
     "Nguyên nhân tắc",
@@ -657,14 +613,12 @@
   {
    "id": "tieu-hoa-30",
    "term": "Các dấu hiệu sau giúp chẩn đoán một tắc cơ giới đại tràng do nghẽn trên phim chụp bụng không chuẩn bị là",
-   "def": "Hình mức nước-hơi nằm ở ngoại vi, có chân hẹp vòm cao",
+   "def": "Mất các ngấn đại tràng do giãn chướng khí",
    "alts": [],
-   "cloze": "Tắc cơ giới đại tràng do nghẽn: hình mức nước-hơi nằm ở {{ngoại vi}}, có chân {{hẹp}} vòm {{cao}}.",
+   "cloze": "Tắc cơ giới đại tràng do nghẽn: mất các {{ngấn}} đại tràng do giãn {{chướng khí}}.",
    "wrong": [
     "Hình mức nước vòm hơi nằm giữa ổ bụng ở giai đoạn muộn",
-    "Mất các ngấn đại tràng do giãn chướng khí"
-   ],
-   "also": [
+    "Hình mức nước-hơi nằm ở ngoại vi, có chân hẹp vòm cao",
     "Dưới chỗ tắc xẹp trống giúp xác định vị trí tắc"
    ],
    "order": [
@@ -697,15 +651,13 @@
   {
    "id": "tieu-hoa-6",
    "term": "Tắc đại tràng do xoắn thắt nghẹt",
-   "def": "Trên xquang xoắn đại tràng sigma là một quai ruột giãn chứa nhiều khí « hình quả đậu » nằm trước hoặc lệch trái cột sống",
+   "def": "Trên xquang xoắn manh tràng có hình bóng hơi « hình quả thận » có thể có hình mức nước hơi ruột non đi kèm",
    "alts": [],
    "cloze": "Trên Xquang, xoắn {{manh tràng}} có hình bóng hơi « hình {{quả thận}} ».",
    "wrong": [
+    "Trên xquang xoắn đại tràng sigma là một quai ruột giãn chứa nhiều khí « hình quả đậu » nằm trước hoặc lệch trái cột sống",
+    "Xảy ra ở đoạn đại tràng di động",
     "Chụp khung đại tràng thấy thuốc cản quang thuôn nhỏ và đi qua chỗ xoắn"
-   ],
-   "also": [
-    "Trên xquang xoắn manh tràng có hình bóng hơi « hình quả thận » có thể có hình mức nước hơi ruột non đi kèm",
-    "Xảy ra ở đoạn đại tràng di động"
    ],
    "order": [
     "Trên xquang xoắn đại tràng sigma là một quai ruột giãn chứa nhiều khí « hình quả đậu » nằm trước hoặc lệch trái cột sống",
@@ -720,12 +672,10 @@
    "term": "Các phương pháp giúp chẩn đoán xác định vị trí và nguyên nhân tắc đại tràng do ung thư là",
    "def": "Chụp cắt lớp vi tính",
    "alts": [],
-   "cloze": "Chẩn đoán xác định vị trí và nguyên nhân tắc đại tràng do ung thư: chụp {{cắt lớp vi tính|CLVT|CT}} và chụp {{khung đại tràng}} cản quang barium.",
+   "cloze": "Chẩn đoán xác định vị trí và nguyên nhân tắc đại tràng do ung thư: chụp {{cắt lớp vi tính|CLVT|CT}}.",
    "wrong": [
     "Bụng không chuẩn bị",
-    "Siêu âm"
-   ],
-   "also": [
+    "Siêu âm",
     "Chụp khung đại tràng cản quang barium"
    ],
    "order": [
@@ -739,15 +689,13 @@
   {
    "id": "tieu-hoa-19",
    "term": "Trong các nguyên nhân tắc ruột non sau đây, nguyên nhân nào có nguy cơ hoại tử ruột cao",
-   "def": "Lồng ruột",
+   "def": "Thoát vị",
    "alts": [],
-   "cloze": "Nguyên nhân tắc ruột non có nguy cơ hoại tử ruột cao: lồng ruột và {{thoát vị}}.",
+   "cloze": "Nguyên nhân tắc ruột non có nguy cơ hoại tử ruột cao: {{thoát vị}}.",
    "wrong": [
     "Sỏi mật",
-    "Bã thức ăn"
-   ],
-   "also": [
-    "Thoát vị"
+    "Bã thức ăn",
+    "Lồng ruột"
    ],
    "order": [
     "Sỏi mật",
@@ -779,13 +727,13 @@
   {
    "id": "tieu-hoa-12",
    "term": "Xoắn đại tràng sigma",
-   "def": "Là quai ruột giãn điển hình tới dưới vòm hoành phải",
+   "def": "Phần lớn là tự tháo xoắn",
    "alts": [],
-   "cloze": "Xoắn đại tràng sigma là quai ruột giãn điển hình tới dưới {{vòm hoành phải}}.",
+   "cloze": "Xoắn đại tràng sigma phần lớn là {{tự tháo xoắn}}.",
    "wrong": [
-    "Phần lớn là tự tháo xoắn",
     "Thường gặp ở người trẻ cũng như trong xoắn manh tràng",
-    "Bụng chướng do kèm giãn các quai ruột non"
+    "Bụng chướng do kèm giãn các quai ruột non",
+    "Là quai ruột giãn điển hình tới dưới vòm hoành phải"
    ],
    "order": [
     "Phần lớn là tự tháo xoắn",
@@ -798,15 +746,13 @@
   {
    "id": "tieu-hoa-14",
    "term": "Các phương pháp giúp chẩn đoán xác định lồng ruột là",
-   "def": "Siêu âm",
+   "def": "Chụp khung đại tràng cản quang barium",
    "alts": [],
-   "cloze": "Phương pháp giúp chẩn đoán xác định lồng ruột: {{siêu âm}} và chụp {{khung đại tràng}} cản quang barium.",
+   "cloze": "Phương pháp giúp chẩn đoán xác định lồng ruột: chụp {{khung đại tràng}} cản quang barium.",
    "wrong": [
     "Bụng không chuẩn bị",
+    "Siêu âm",
     "Chụp lưu thông ruột non"
-   ],
-   "also": [
-    "Chụp khung đại tràng cản quang barium"
    ],
    "order": [
     "Bụng không chuẩn bị",
@@ -824,10 +770,8 @@
    "cloze": "Lồng ruột ở trẻ em: chụp khung đại tràng nhằm khẳng định chẩn đoán và có thể điều trị {{tháo lồng}}.",
    "wrong": [
     "Nguyên nhân do viêm góc hồi manh tràng",
+    "Dấu hiệu siêu âm khối lồng có hình « bia bắn » trên lớp cắt ngang và hình bánh « càng cua» trên lớp cắt dọc",
     "Trên Xquang bụng thường thấy khối mờ vùng hố chậu phải"
-   ],
-   "also": [
-    "Dấu hiệu siêu âm khối lồng có hình « bia bắn » trên lớp cắt ngang và hình bánh « càng cua» trên lớp cắt dọc"
    ],
    "order": [
     "Chụp khung đại tràng nhằm khẳng định chẩn đoán và có thể điều trị tháo lồng",
@@ -844,9 +788,7 @@
    "alts": [],
    "cloze": "Chấn thương vỡ lách trên Xquang bụng: cơ hoành trái bị {{đẩy lên cao}}, có thể có {{tràn dịch}} và xẹp đáy phổi.",
    "wrong": [
-    "Bóng mờ lách to ra có lẫn khí của dạ dày và đại tràng góc lách"
-   ],
-   "also": [
+    "Bóng mờ lách to ra có lẫn khí của dạ dày và đại tràng góc lách",
     "Liệt ruột cơ năng",
     "Dịch mờ tự do trong ổ bụng xóa bờ dưới gan"
    ],
@@ -863,12 +805,10 @@
    "term": "Chấn thương lách",
    "def": "Dịch ổ bụng ở rãnh thành đại tràng có thể thấy được trên phim chụp bụng",
    "alts": [],
-   "cloze": "Trong chấn thương lách, tụ máu dưới bao điển hình là {{giảm tỷ trọng|giảm tỉ trọng}} trên cắt lớp vi tính có tiêm.",
+   "cloze": "Chấn thương lách: {{dịch ổ bụng|dịch}} ở rãnh thành đại tràng có thể thấy được trên phim chụp bụng.",
    "wrong": [
     "Hình lách bình thường trên cắt lớp vi tính loại trừ tổn thương lách",
-    "Cắt lách được chỉ định trong phần lớn các trường hợp"
-   ],
-   "also": [
+    "Cắt lách được chỉ định trong phần lớn các trường hợp",
     "Tụ máu dưới bao điển hình là giảm tỷ trọng trên cắt lớp vi tính có tiêm"
    ],
    "order": [
@@ -882,15 +822,13 @@
   {
    "id": "tieu-hoa-9",
    "term": "Các phương pháp chẩn đoán hình ảnh giúp đánh giá mức độ tổn thương vỡ gan hoặc lách là",
-   "def": "Siêu âm",
+   "def": "Chụp cắt lớp vi tính",
    "alts": [],
-   "cloze": "Phương pháp giúp đánh giá mức độ tổn thương vỡ gan hoặc lách: siêu âm và chụp {{cắt lớp vi tính|CLVT|CT}}.",
+   "cloze": "Phương pháp giúp đánh giá mức độ tổn thương vỡ gan hoặc lách: chụp {{cắt lớp vi tính|CLVT|CT}}.",
    "wrong": [
     "Doppler",
+    "Siêu âm",
     "Xquang bụng không chuẩn bị"
-   ],
-   "also": [
-    "Chụp cắt lớp vi tính"
    ],
    "order": [
     "Doppler",
@@ -907,10 +845,8 @@
    "alts": [],
    "cloze": "Trên siêu âm, vỡ tạng có dấu hiệu đường bờ {{mất liên tục}}.",
    "wrong": [
-    "Dịch trong ổ bụng chứng tỏ là có vỡ tạng đặc"
-   ],
-   "also": [
     "Máu tụ dưới bao giảm âm có hình thấu kính đè đẩy nhu mô",
+    "Dịch trong ổ bụng chứng tỏ là có vỡ tạng đặc",
     "Đụng dập trong nhu mô thường thấy là ổ giảm âm khu trú"
    ],
    "order": [
@@ -924,14 +860,12 @@
   {
    "id": "tieu-hoa-15",
    "term": "Chụp cắt lớp vi tính có tiêm thuốc cản quang trong vỡ tạng đặc cho thấy",
-   "def": "Tổn thương đụng dập nhu mô dễ thấy hơn siêu âm do nó giảm tỷ trọng không ngấm thuốc",
+   "def": "Có thể thấy thoát thuốc trong ổ đụng dập hoặc đường vỡ",
    "alts": [],
-   "cloze": "Trên cắt lớp vi tính có tiêm, đụng dập nhu mô {{giảm tỷ trọng|giảm tỉ trọng}} và {{không ngấm thuốc}}.",
+   "cloze": "Chụp cắt lớp vi tính có tiêm trong vỡ tạng: có thể thấy {{thoát thuốc}} trong ổ đụng dập hoặc đường vỡ.",
    "wrong": [
-    "Là phương pháp quan trọng để tìm dịch ổ bụng"
-   ],
-   "also": [
-    "Có thể thấy thoát thuốc trong ổ đụng dập hoặc đường vỡ",
+    "Tổn thương đụng dập nhu mô dễ thấy hơn siêu âm do nó giảm tỷ trọng không ngấm thuốc",
+    "Là phương pháp quan trọng để tìm dịch ổ bụng",
     "Mảnh vỡ tạng là vùng nhu mô gan không ngấm thuốc"
    ],
    "order": [
@@ -947,13 +881,11 @@
    "term": "Những kỹ thuật nào sau đây là những thăm khám được chỉ định trong chẩn đoán cấp cứu bụng",
    "def": "Chụp bụng không chuẩn bị",
    "alts": [],
-   "cloze": "Thăm khám được chỉ định trong chẩn đoán cấp cứu bụng: chụp bụng {{không chuẩn bị}}, {{siêu âm}} ổ bụng và chụp cắt lớp vi tính ổ bụng.",
+   "cloze": "Thăm khám được chỉ định trong chẩn đoán cấp cứu bụng: chụp bụng {{không chuẩn bị}}.",
    "wrong": [
-    "Chụp cộng hưởng từ ổ bụng"
-   ],
-   "also": [
     "Siêu âm ổ bụng",
-    "Chụp cắt lớp vi tính ổ bụng"
+    "Chụp cắt lớp vi tính ổ bụng",
+    "Chụp cộng hưởng từ ổ bụng"
    ],
    "order": [
     "Chụp bụng không chuẩn bị",
@@ -966,14 +898,12 @@
   {
    "id": "tieu-hoa-42",
    "term": "Những kỹ thuật nào sau đây là những thăm khám bổ sung trong chẩn đoán cấp cứu bụng",
-   "def": "Chụp mạch tiêu hóa",
+   "def": "Siêu âm nội soi ống tiêu hóa",
    "alts": [],
-   "cloze": "Thăm khám bổ sung trong chẩn đoán cấp cứu bụng: chụp khung đại tràng và chụp {{mạch tiêu hóa|mạch}}.",
+   "cloze": "Thăm khám bổ sung trong chẩn đoán cấp cứu bụng: {{siêu âm nội soi}} ống tiêu hóa.",
    "wrong": [
     "Chụp lưu thông ruột non",
-    "Siêu âm nội soi ống tiêu hóa"
-   ],
-   "also": [
+    "Chụp mạch tiêu hóa",
     "Chụp khung đại tràng"
    ],
    "order": [
@@ -987,13 +917,13 @@
   {
    "id": "tieu-hoa-47",
    "term": "Xquang bụng không chuẩn bị bình thường có thể thấy được hơi trong ống tiêu hóa ở những vị trí sau, trừ",
-   "def": "Hồi tràng",
+   "def": "Hành tá tràng",
    "alts": [],
-   "cloze": "Xquang bụng không chuẩn bị bình thường không thấy hơi ở {{hồi tràng}}.",
+   "cloze": "Xquang bụng không chuẩn bị bình thường không thấy hơi ở {{hành tá tràng}}.",
    "wrong": [
     "Phình vị lớn dạ dày",
     "Đại tràng góc lách",
-    "Hành tá tràng"
+    "Hồi tràng"
    ],
    "order": [
     "Phình vị lớn dạ dày",
@@ -1006,15 +936,13 @@
   {
    "id": "tieu-hoa-35",
    "term": "Các kỹ thuật Xquang bụng không chuẩn bị sau đây, kỹ thuật nào có thể phát hiện được hơi trong ổ bụng trong thủng tạng rỗng",
-   "def": "Chụp bụng nằm nghiêng trái với tia X đi ngang",
+   "def": "Chụp bụng tư thế đứng lấy từ khớp mu",
    "alts": [],
-   "cloze": "Để phát hiện hơi trong ổ bụng do thủng tạng rỗng: chụp bụng nằm nghiêng {{trái}} với tia X đi ngang, hoặc chụp {{phim phổi|phổi}}.",
+   "cloze": "Để phát hiện hơi trong ổ bụng do thủng tạng rỗng: chụp bụng tư thế {{đứng}} lấy từ {{khớp mu}}.",
    "wrong": [
-    "Chụp bụng tư thế đứng lấy từ khớp mu",
+    "Chụp bụng nằm nghiêng trái với tia X đi ngang",
+    "Chụp phim phổi",
     "Chụp bụng với tia trung tâm ở vùng thượng vị"
-   ],
-   "also": [
-    "Chụp phim phổi"
    ],
    "order": [
     "Chụp bụng tư thế đứng lấy từ khớp mu",

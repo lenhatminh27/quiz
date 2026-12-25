@@ -2,12 +2,11 @@ import { useRef, useState } from 'react';
 import type { Item } from '../types';
 import { Btn } from '../lib/sk';
 import * as fx from '../lib/fx';
-import { isExam } from '../lib/engine';
 import { Feedback, Prompt, useKeys, type ModeProps } from './shared';
 
-/** Thẻ thường: bấm là chấm ngay. Câu đề thi: có thể nhiều ý đúng, chọn xong mới chấm. */
+/** Thẻ thường: bấm là chấm ngay. Câu nhiều ý đúng: chọn xong mới chấm. */
 export function Choice({ item, combo, onAnswer, onNext }: ModeProps & { item: Extract<Item, { type: 'choice' }> }) {
-  const many = isExam(item.entry.card);
+  const many = item.answers.length > 1;
   const [picked, setPicked] = useState<number[]>([]);
   const [done, setDone] = useState(false);
   const opts = useRef<(HTMLButtonElement | null)[]>([]);

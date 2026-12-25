@@ -3,7 +3,7 @@ import { getMany, setMany } from 'idb-keyval';
 import type { CardProgress, Deck, ProgressMap, Session, Settings, Streak } from '../types';
 import { extend, review } from './srs';
 import { newCard, uid, type Backup } from './io';
-import { addTopics, reseed, SEED, seedDecks } from '../seed';
+import { addTopics, fixAnswers, reseed, SEED, seedDecks } from '../seed';
 
 interface State {
   ready: boolean;
@@ -46,8 +46,8 @@ async function load() {
   const [decks = [], progress = {}, settings, seed, stars = {}, sessions = {}, streak = state.streak] = (await getMany(['decks', 'progress', 'settings', 'seed', 'stars', 'sessions', 'streak'])) as Stored;
   put({ stars, sessions, streak });
   if (seed === SEED) put({ decks, progress });
-  // Bản 4 chỉ thêm chủ đề, nên giữ nguyên những thẻ người dùng đã sửa hoặc xóa.
-  else if (seed === 3) commit({ decks: addTopics(decks), progress }, { seed: SEED });
+  // Bản 4 thêm chủ đề, bản 5 sửa đáp án; những thẻ người dùng đã sửa hoặc xóa thì giữ nguyên.
+  else if (seed === 3 || seed === 4) commit({ decks: fixAnswers(addTopics(decks)), progress }, { seed: SEED });
   else commit(reseed(decks, progress, seed === undefined), { seed: SEED });
   put({ ready: true, settings: { ...DEFAULTS, ...settings } });
 }

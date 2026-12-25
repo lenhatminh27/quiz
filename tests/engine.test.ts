@@ -141,7 +141,7 @@ describe('câu hỏi đề thi', () => {
   });
   it('flashcard giữ thứ tự A–D của đề gốc', () => {
     const letters = (id: string) => lettered(pool.find((c) => c.id === 'tieu-hoa-' + id)!).filter((o) => o.right).map((o) => o.letter).join('');
-    expect(['2', '16', '20', '23', '44', '12', '1', '47'].map(letters)).toEqual(['A', 'C', 'AC', 'BD', 'ABCD', 'D', 'BCD', 'D']);
+    expect(['2', '16', '20', '23', '44', '12', '1', '47'].map(letters)).toEqual(['A', 'A', 'C', 'B', 'ABCD', 'A', 'B', 'C']);
     for (const c of pool) expect(lettered(c)).toHaveLength(4);
   });
   it('cả 50 câu đều có câu điền khuyết', () => {

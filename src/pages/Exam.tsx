@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ChoiceItem } from '../types';
-import { buildItems, isExam, isUsable, pickEntries } from '../lib/engine';
+import { buildItems, isUsable, pickEntries } from '../lib/engine';
 import * as fx from '../lib/fx';
 import { isPaused } from '../lib/pause';
 import { go } from '../lib/router';
@@ -35,7 +35,7 @@ export function Exam({ deckId, query, hash }: { deckId: string; query: URLSearch
   const opts = useRef<(HTMLButtonElement | null)[]>([]);
 
   const item = items[at];
-  const many = !!item && isExam(item.entry.card);
+  const many = !!item && item.answers.length > 1;
   const answered = picks.filter((p) => p.length).length;
 
   const submit = () => {
