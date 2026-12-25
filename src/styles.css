@@ -56,7 +56,7 @@ sakuga-button::part(button) { display: inline-flex; align-items: center; justify
 .btns { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 18px; }
 sakuga-select { z-index: 20; }
 .opts { --menu-left: 0; --menu-right: auto; }
-sakuga-select:focus-within { z-index: 21; }
+sakuga-select[data-open] { z-index: 21; }
 .select { display: flex; align-items: center; gap: 12px; }
 sakuga-checkbox { --sk-sh: 3px 4px 0 var(--soft); font: 500 1rem/1.4 var(--body); }
 .text-field { display: block; min-width: 0; font-weight: 800; }
@@ -312,6 +312,7 @@ sakuga-progress::part(label) { font: 800 1.2rem/1.2 var(--body); }
   .top { gap: 10px; }
   .brand { font-size: clamp(1rem, 4.6vw, 1.25rem); text-wrap: balance; }
   .top .select > span { display: none; }
+  .opts .select > span { min-width: 4.4em; }
   .top sakuga-select { flex: none; width: 124px; }
 }
 

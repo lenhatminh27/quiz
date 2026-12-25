@@ -151,6 +151,9 @@ export function Select({ label, options, value, onChange }: { label: string; opt
     const watch = new MutationObserver(name);
     watch.observe(root.querySelector('.lbl')!, { childList: true, characterData: true, subtree: true });
     name();
+    // Safari trên iPhone không cho nút nhận tiêu điểm khi chạm, nên không dựa vào :focus-within để đưa danh sách lên trên.
+    const raise = new MutationObserver(() => el.toggleAttribute('data-open', el.open));
+    raise.observe(trigger, { attributeFilter: ['aria-expanded'] });
     // Bản gốc chỉ đóng khi chọn hoặc bấm lại nút: thêm bấm ra ngoài, Esc trên nút, và Tab đi chỗ khác.
     const shut = () => { if (el.open) el.close(false); };
     const outside = (e: PointerEvent) => { if (!e.composedPath().includes(el)) shut(); };
@@ -159,7 +162,7 @@ export function Select({ label, options, value, onChange }: { label: string; opt
     document.addEventListener('pointerdown', outside);
     trigger.addEventListener('keydown', esc);
     el.addEventListener('focusout', blur);
-    return () => { watch.disconnect(); document.removeEventListener('pointerdown', outside); trigger.removeEventListener('keydown', esc); el.removeEventListener('focusout', blur); };
+    return () => { watch.disconnect(); raise.disconnect(); document.removeEventListener('pointerdown', outside); trigger.removeEventListener('keydown', esc); el.removeEventListener('focusout', blur); };
   }, [ref, label]);
   return (
     <div className="select"><span aria-hidden="true">{label}</span>
