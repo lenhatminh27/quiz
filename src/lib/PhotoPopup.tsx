@@ -3,7 +3,7 @@ import * as fx from './fx';
 import { setPaused } from './pause';
 import { Btn } from './sk';
 
-// Ảnh không nằm trong kho mã. Thiếu tệp này thì web vẫn chạy, chỉ không có ảnh bật lên.
+// Thiếu tệp này thì web vẫn chạy, chỉ không có ảnh bật lên.
 const photo = Object.values(import.meta.glob<string>('../assets/popup.webp', { eager: true, import: 'default', query: '?url' }))[0];
 
 /** Bao lâu hiện một lần, và hiện trong bao lâu rồi tự đóng (mili giây). */

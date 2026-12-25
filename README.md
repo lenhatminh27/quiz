@@ -31,4 +31,4 @@ Phần Sao lưu (gồm cả tiến độ và dấu sao) đang tạm ẩn. Muốn
 - `src/modes/`: 5 dạng học
 - `vendor/sakuga-vfx/`: thư viện gốc, không sửa. Đổi tệp ở đây thì chạy `npm run sakuga` để gộp lại
 
-Ảnh bật lên mỗi 30 giây không nằm trong kho. Muốn có, đặt một ảnh vào `src/assets/popup.webp`.
+Ảnh bật lên mỗi 30 giây là `src/assets/popup.webp`. Xóa tệp này thì web vẫn chạy, chỉ không có ảnh.

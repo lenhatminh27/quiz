@@ -1,7 +1,4 @@
 node_modules
 dist
 
-# Ảnh riêng, không đưa lên kho công khai
-src/assets/popup.webp
-
 .claude/settings.local.json
