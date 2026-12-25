@@ -1,3 +1,4 @@
+import { accuracy, extend } from '../src/lib/srs';
 import { pitch } from '../src/lib/sfx';
 import { describe, expect, it } from 'vitest';
 import { reseed, seedDecks } from '../src/seed';
@@ -177,5 +178,19 @@ describe('âm thanh', () => {
     const notes = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(pitch);
     expect(notes).toEqual([...new Set(notes)].sort((a, b) => a - b));
     expect(notes[5]).toBeCloseTo(notes[0] * 2);
+  });
+});
+
+describe('thống kê', () => {
+  it('chuỗi đúng giữ kỷ lục khi trả lời sai', () => {
+    let s = { now: 0, best: 0 };
+    for (const ok of [true, true, true, false, true]) s = extend(s, ok);
+    expect(s).toEqual({ now: 1, best: 3 });
+  });
+  it('tỷ lệ đúng chỉ tính các thẻ được hỏi, chưa trả lời thì là null', () => {
+    const c = (id: string) => ({ id, term: id, def: id, alts: [], cloze: '' });
+    const p = { a: { box: 2, due: 0, right: 3, wrong: 1 }, x: { box: 1, due: 0, right: 0, wrong: 9 } };
+    expect(accuracy([c('a'), c('b')], p)).toBe(0.75);
+    expect(accuracy([c('b')], p)).toBeNull();
   });
 });

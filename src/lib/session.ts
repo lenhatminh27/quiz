@@ -18,10 +18,12 @@ export function matches(c: Card, pick: Pick, progress: ProgressMap, stars: Recor
 /** Các thẻ của một lượt học, theo bộ lọc ghi trong đường dẫn. */
 export function sourceOf(deckId: string, mode: Mode, query: URLSearchParams, now: number): Entry[] {
   const { decks, progress, stars } = getState();
-  if (deckId === 'all') {
-    return decks.flatMap((d) => d.cards.filter((c) => isUsable(c) && progress[c.id] && isDue(progress[c.id], now)).map((card) => ({ card, deckId: d.id })));
-  }
   const pick = (query.get('f') ?? 'all') as Pick, topic = query.get('c') ?? '';
+  // Học qua mọi bộ: có bộ lọc thì theo bộ lọc (nút "Câu sai"), không thì lấy thẻ đến hạn ôn.
+  if (deckId === 'all') {
+    const take = (c: Card) => (pick === 'all' ? !!progress[c.id] && isDue(progress[c.id], now) : matches(c, pick, progress, stars));
+    return decks.flatMap((d) => d.cards.filter((c) => isUsable(c) && take(c)).map((card) => ({ card, deckId: d.id })));
+  }
   return (decks.find((d) => d.id === deckId)?.cards ?? [])
     .filter((c) => isUsable(c) && (mode !== 'fill' || canFill(c)) && (!topic || topicOf(c) === topic) && matches(c, pick, progress, stars))
     .map((card) => ({ card, deckId }));

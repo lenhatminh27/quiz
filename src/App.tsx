@@ -1,10 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import type { FxLevel, Mode } from './types';
 import { setSettings, useStore } from './lib/store';
 import { go, parseHash, useHash } from './lib/router';
 import { Btn, Select, Toaster } from './lib/sk';
-import { PhotoPopup } from './lib/PhotoPopup';
-import { SoundToggle } from './lib/ui';
+import { SoundToggle, ThemeToggle, WrongButton } from './lib/ui';
 import { MIN_CARDS } from './lib/engine';
 import { Home } from './pages/Home';
 import { DeckPage } from './pages/DeckPage';
@@ -19,6 +18,13 @@ export function App() {
   const [page, id, sub] = parts;
 
   useEffect(() => { document.documentElement.dataset.fx = settings.fx; }, [settings.fx]);
+  // Chép sang localStorage để index.html tô đúng nền ngay từ đầu, không chớp trắng.
+  useLayoutEffect(() => {
+    if (!ready) return;
+    document.documentElement.dataset.theme = settings.theme;
+    document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = settings.theme === 'dark' ? '#12102b' : '#1d1a4a';
+    try { localStorage.setItem('theme', settings.theme); } catch { /* trình duyệt chặn thì thôi */ }
+  }, [ready, settings.theme]);
   useEffect(() => { scrollTo(0, 0); }, [hash]);
 
   if (!ready) return null;
@@ -30,8 +36,10 @@ export function App() {
       {!studying && (
         <header className="top">
           <a className="brand" href="#/">Ôn thi Y Di Bi Teo</a>
+          <WrongButton />
           <div className="tools">
           <SoundToggle />
+          <ThemeToggle />
           <Select label="Hiệu ứng" value={settings.fx} onChange={(v) => setSettings({ fx: v as FxLevel })}
             options={[['full', 'Đầy đủ'], ['lite', 'Nhẹ'], ['off', 'Tắt']]} />
           </div>
@@ -43,7 +51,6 @@ export function App() {
         : !page ? <Home />
         : <main className="page"><h1>Không tìm thấy bộ thẻ này</h1><p>Có thể bộ thẻ đã bị xóa.</p><div className="btns"><Btn onClick={() => go('/')}>Về trang chủ</Btn></div></main>}
       <Toaster />
-      <PhotoPopup />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import type { Card, CardProgress, ProgressMap } from '../types';
+import type { Card, CardProgress, ProgressMap, Streak } from '../types';
 
 /** Số ngày chờ của từng mức. Mức 1 (vừa trả lời sai) cần ôn lại ngay trong ngày. */
 export const INTERVALS = [0, 0, 1, 3, 7, 21];
@@ -24,6 +24,18 @@ export function review(prev: CardProgress | undefined, ok: boolean, now: number)
   if (prev && !isDue(prev, now)) return { ...prev, right };
   const box = prev ? Math.min(MAX_BOX, prev.box + 1) : 2;
   return { box, due: dayFrom(now, INTERVALS[box]), right, wrong };
+}
+
+export const extend = (s: Streak, ok: boolean): Streak => {
+  const now = ok ? s.now + 1 : 0;
+  return { now, best: Math.max(s.best, now) };
+};
+
+/** Tỷ lệ trả lời đúng của các thẻ này từ trước tới nay, từ 0 đến 1. Chưa trả lời câu nào thì là null. */
+export function accuracy(cards: Card[], progress: ProgressMap): number | null {
+  let right = 0, all = 0;
+  for (const c of cards) { const p = progress[c.id]; if (p) { right += p.right; all += p.right + p.wrong; } }
+  return all ? right / all : null;
 }
 
 /** known: lần gần nhất trả lời đúng hoặc bấm "Đã thuộc". learning: lần gần nhất sai hoặc bấm "Học lại". */

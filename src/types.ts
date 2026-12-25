@@ -37,9 +37,13 @@ export type FxLevel = 'full' | 'lite' | 'off';
 export interface Settings {
   fx: FxLevel;
   sound: boolean;
+  theme: 'light' | 'dark';
   /** Bỏ qua dấu khi chấm bài điền từ. */
   looseAccents: boolean;
 }
+
+/** Chuỗi trả lời đúng liên tiếp, tính qua mọi lượt học. */
+export interface Streak { now: number; best: number }
 
 export type Mode = 'flash' | 'choice' | 'tf' | 'match' | 'fill' | 'mix' | 'exam';
 /** Lọc thẻ: tất cả, cần học lại, chưa học, có dấu sao. */

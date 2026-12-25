@@ -23,7 +23,7 @@ function Solution({ card }: { card: Card }) {
 
 const solution = (card: Card) => (isExam(card) ? lettered(card).filter((o) => o.right).map((o) => `${o.letter}. ${o.text}`) : [card.def]);
 
-export function Flash({ item, onAnswer, onNext }: ModeProps & { item: Extract<Item, { type: 'flash' }> }) {
+export function Flash({ item, onAnswer, onNext, onBack }: ModeProps & { item: Extract<Item, { type: 'flash' }>; onBack?: () => void }) {
   const { card } = item.entry;
   const answer = <Solution card={card} />;
   const [flipped, setFlipped] = useState(false);
@@ -45,6 +45,7 @@ export function Flash({ item, onAnswer, onNext }: ModeProps & { item: Extract<It
   useKeys((e) => {
     if (e.key === 'ArrowLeft') toss(-1);
     else if (e.key === 'ArrowRight') toss(1);
+    else if (e.key === 'Backspace') { if (phase !== 'gone') onBack?.(); }
     else if (e.key === ' ' && !(e.target as HTMLElement).closest('sakuga-button')) { e.preventDefault(); flip(); }
   });
 
@@ -79,6 +80,7 @@ export function Flash({ item, onAnswer, onNext }: ModeProps & { item: Extract<It
         <Btn onClick={flip}>Lật thẻ <kbd>Space</kbd></Btn>
         <Btn tone="pri" onClick={() => toss(1)}>Đã thuộc <kbd>→</kbd></Btn>
       </div>
+      {onBack && <div className="two"><Btn size="small" onClick={onBack}>Quay lại thẻ trước <kbd>⌫</kbd></Btn></div>}
     </>
   );
 }

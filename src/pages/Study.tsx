@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Answer, Entry, Mode, Run } from '../types';
+import type { Answer, CardProgress, Entry, Mode, Run, Streak } from '../types';
 import { answersOf, buildItems, isUsable, pickEntries } from '../lib/engine';
 import { savedSession, sourceOf, stampOf } from '../lib/session';
-import { clearSession, getState, recordAnswer, saveSession } from '../lib/store';
+import { clearSession, getState, recordAnswer, saveSession, undoAnswer } from '../lib/store';
 import * as fx from '../lib/fx';
 import { go } from '../lib/router';
 import { BigButton, Btn, ScoreBar } from '../lib/sk';
@@ -40,7 +40,10 @@ export function Study({ deckId, mode, query, hash }: { deckId: string; mode: Mod
   const [best, setBest] = useState(saved?.best ?? 0);
   const [endedAt, setEndedAt] = useState(0);
 
-  const restart = (only?: Entry[]) => { setRun(makeRun(only)); setIdx(0); setLog([]); setDoneIds([]); setAnsweredAt(-1); setCombo(0); setBest(0); setEndedAt(0); };
+  /** Trạng thái trước mỗi lần chấm flashcard, để quay lại thẻ trước. Tải lại trang thì mất. */
+  const past = useRef<{ run: Run; idx: number; log: Answer[]; doneIds: string[]; combo: number; best: number; card: string; progress?: CardProgress; streak: Streak }[]>([]);
+
+  const restart = (only?: Entry[]) => { past.current = []; setRun(makeRun(only)); setIdx(0); setLog([]); setDoneIds([]); setAnsweredAt(-1); setCombo(0); setBest(0); setEndedAt(0); };
   const home = deckId === 'all' ? '/' : `/deck/${deckId}`;
 
   const item = run.items[idx];
@@ -61,6 +64,8 @@ export function Study({ deckId, mode, query, hash }: { deckId: string; mode: Mod
   if (over) return <Results log={log} best={best} ms={(endedAt || Date.now()) - run.startedAt} home={home} solo={mode === 'flash'} onAgain={() => restart()} onRetry={(e) => restart(e)} />;
 
   const onAnswer = (entry: Entry, ok: boolean) => {
+    const card = entry.card.id;
+    if (mode === 'flash') past.current.push({ run, idx, log, doneIds, combo, best, card, progress: getState().progress[card], streak: getState().streak });
     recordAnswer(entry.card.id, ok);
     setLog((l) => (l.some((a) => a.entry.card.id === entry.card.id) ? l : [...l, { entry, ok }]));
     setAnsweredAt(idx);
@@ -70,6 +75,13 @@ export function Study({ deckId, mode, query, hash }: { deckId: string; mode: Mod
     const c = ok ? combo + 1 : 0;
     setCombo(c);
     setBest((b) => Math.max(b, c));
+  };
+  const back = () => {
+    const p = answeredAt === idx ? undefined : past.current.pop(); // thẻ đang bay đi thì chờ xong đã
+    if (!p) return;
+    undoAnswer(p.card, p.progress, p.streak);
+    setRun(p.run); setIdx(p.idx); setLog(p.log); setDoneIds(p.doneIds); setCombo(p.combo); setBest(p.best); setAnsweredAt(-1);
+    if (!p.log.length) clearSession(deckId);
   };
   const props = { combo, onAnswer, onMiss: () => setCombo(0), onNext: () => setIdx((i) => (i === idx ? i + 1 : i)) };
   const key = `${run.id}-${idx}`;
@@ -90,7 +102,7 @@ export function Study({ deckId, mode, query, hash }: { deckId: string; mode: Mod
             : item.type === 'tf' ? <TrueFalse item={item} timed={query.has('t')} {...props} />
             : item.type === 'fill' ? <Fill item={item} {...props} />
             : item.type === 'match' ? <Match item={item} {...props} />
-            : <Flash item={item} {...props} />}
+            : <Flash item={item} {...props} onBack={past.current.length ? back : undefined} />}
         </div>
       </main>
       {mode !== 'flash' && combo >= 2 && <p className="combo" key={combo} data-big={fx.isMilestone(combo)}><b>{combo}</b> liên tiếp</p>}

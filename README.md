@@ -15,10 +15,12 @@ Phần Sao lưu (gồm cả tiến độ và dấu sao) đang tạm ẩn. Muốn
 
 Âm thanh được tổng hợp trong `src/lib/sfx.ts`; đổi `VOLUME` để chỉnh to nhỏ.
 
+Màu của nền sáng và nền tối nằm ở đầu `src/styles.css`. Màu mới thì thêm biến cho cả hai nền, đừng viết thẳng mã màu.
+
 ## Cấu trúc
 
 - `src/lib/engine.ts`: chọn thẻ, sinh câu hỏi và đáp án nhiễu
-- `src/lib/srs.ts`: lịch ôn, 5 mức với khoảng cách 0, 1, 3, 7, 21 ngày
+- `src/lib/srs.ts`: lịch ôn, 5 mức với khoảng cách 0, 1, 3, 7, 21 ngày; tỷ lệ đúng và chuỗi đúng
 - `src/lib/text.ts`: chấm câu gõ, bỏ dấu
 - `src/lib/io.ts`: nhập và xuất CSV, JSON, danh sách dán
 - `src/lib/session.ts`: chủ đề, bộ lọc thẻ, lượt học đang dở
@@ -31,4 +33,4 @@ Phần Sao lưu (gồm cả tiến độ và dấu sao) đang tạm ẩn. Muốn
 - `src/modes/`: 5 dạng học
 - `vendor/sakuga-vfx/`: thư viện gốc, không sửa. Đổi tệp ở đây thì chạy `npm run sakuga` để gộp lại
 
-Ảnh bật lên mỗi 30 giây là `src/assets/popup.webp`. Xóa tệp này thì web vẫn chạy, chỉ không có ảnh.
+Ảnh bật lên mỗi 30 giây (`src/assets/popup.webp`) đang tắt. Muốn bật lại thì đặt `<PhotoPopup />` từ `src/lib/PhotoPopup.tsx` vào `src/App.tsx`.

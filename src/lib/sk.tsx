@@ -25,7 +25,8 @@ const EXTRA: Record<string, string> = {
     :host { min-width: 0; }
     .trig { padding: 10px 16px; }
     .menu { position: absolute; z-index: 1; top: 100%; left: var(--menu-left, auto); right: var(--menu-right, 0); min-width: 100%; width: max-content; }
-    .opt { gap: 14px; min-height: 44px; }`,
+    .opt { gap: 14px; min-height: 44px; }
+    .opt:hover, .opt:focus-visible { background: var(--hover); }`,
   'SAKUGA-DROPZONE': `.demo-pill { display: none; } .sub { font-size: 14px; text-align: center; } .reset { font-size: 14px; }`,
   'SAKUGA-DIALOG': `
     .trig { display: none; }

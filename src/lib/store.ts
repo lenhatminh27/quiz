@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { getMany, setMany } from 'idb-keyval';
-import type { Deck, ProgressMap, Session, Settings } from '../types';
-import { review } from './srs';
+import type { CardProgress, Deck, ProgressMap, Session, Settings, Streak } from '../types';
+import { extend, review } from './srs';
 import { newCard, uid, type Backup } from './io';
 import { addTopics, reseed, SEED, seedDecks } from '../seed';
 
@@ -16,10 +16,11 @@ interface State {
   stars: Record<string, true>;
   /** Lượt học đang dở của từng bộ. */
   sessions: Record<string, Session>;
+  streak: Streak;
 }
 
-const DEFAULTS: Settings = { fx: 'full', sound: true, looseAccents: false };
-let state: State = { ready: false, saveFailed: false, decks: [], progress: {}, settings: DEFAULTS, stars: {}, sessions: {} };
+const DEFAULTS: Settings = { fx: 'full', sound: true, theme: 'light', looseAccents: false };
+let state: State = { ready: false, saveFailed: false, decks: [], progress: {}, settings: DEFAULTS, stars: {}, sessions: {}, streak: { now: 0, best: 0 } };
 
 const listeners = new Set<() => void>();
 const subscribe = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
@@ -28,8 +29,8 @@ const put = (next: Partial<State>) => { state = { ...state, ...next }; listeners
 export const getState = () => state;
 export const useStore = () => useSyncExternalStore(subscribe, getState);
 
-type Saved = Partial<Pick<State, 'decks' | 'progress' | 'settings' | 'stars' | 'sessions'>>;
-type Stored = [Deck[]?, ProgressMap?, Settings?, number?, State['stars']?, State['sessions']?];
+type Saved = Partial<Pick<State, 'decks' | 'progress' | 'settings' | 'stars' | 'sessions' | 'streak'>>;
+type Stored = [Deck[]?, ProgressMap?, Settings?, number?, State['stars']?, State['sessions']?, Streak?];
 const channel = typeof window !== 'undefined' && 'BroadcastChannel' in window ? new BroadcastChannel('hoc-sakuga') : null;
 
 /** Đổi dữ liệu ngay trên màn hình, rồi lưu và báo cho các tab khác. */
@@ -42,8 +43,8 @@ function commit(change: Saved, extra: Record<string, unknown> = {}) {
 }
 
 async function load() {
-  const [decks = [], progress = {}, settings, seed, stars = {}, sessions = {}] = (await getMany(['decks', 'progress', 'settings', 'seed', 'stars', 'sessions'])) as Stored;
-  put({ stars, sessions });
+  const [decks = [], progress = {}, settings, seed, stars = {}, sessions = {}, streak = state.streak] = (await getMany(['decks', 'progress', 'settings', 'seed', 'stars', 'sessions', 'streak'])) as Stored;
+  put({ stars, sessions, streak });
   if (seed === SEED) put({ decks, progress });
   // Bản 4 chỉ thêm chủ đề, nên giữ nguyên những thẻ người dùng đã sửa hoặc xóa.
   else if (seed === 3) commit({ decks: addTopics(decks), progress }, { seed: SEED });
@@ -95,8 +96,22 @@ export const recordAnswer = (cardId: string, ok: boolean) => recordAnswers([[car
 export function recordAnswers(list: [cardId: string, ok: boolean][]) {
   keep();
   const progress = { ...state.progress }, now = Date.now();
-  for (const [id, ok] of list) progress[id] = review(progress[id], ok, now);
-  commit({ progress });
+  let { streak } = state;
+  for (const [id, ok] of list) { progress[id] = review(progress[id], ok, now); streak = extend(streak, ok); }
+  commit({ progress, streak });
+}
+
+/** Rút lại câu trả lời vừa rồi: trả thẻ và chuỗi đúng về như trước. */
+export function undoAnswer(cardId: string, before: CardProgress | undefined, streak: Streak) {
+  const { [cardId]: _, ...rest } = state.progress;
+  commit({ progress: before ? { ...rest, [cardId]: before } : rest, streak });
+}
+
+/** Đưa mọi thẻ của một bộ về chưa học. Giữ thẻ và dấu sao. */
+export function resetProgress(deckId: string) {
+  const mine = new Set(state.decks.find((d) => d.id === deckId)?.cards.map((c) => c.id));
+  const { [deckId]: _, ...sessions } = state.sessions;
+  commit({ progress: Object.fromEntries(Object.entries(state.progress).filter(([id]) => !mine.has(id))), sessions });
 }
 
 export function toggleStar(cardId: string) {

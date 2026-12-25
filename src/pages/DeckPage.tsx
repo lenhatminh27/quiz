@@ -6,6 +6,7 @@ import { matches, MODE_NAME, savedSession, topicOf, topicsOf } from '../lib/sess
 import { clearSession, setSettings, useStore } from '../lib/store';
 import { go } from '../lib/router';
 import * as fx from '../lib/fx';
+import { ResetProgress } from '../lib/ResetProgress';
 import { DeleteDeck } from '../lib/DeleteDeck';
 import { BigButton, Btn, Check, Select } from '../lib/sk';
 import { MasteryBar } from '../lib/ui';
@@ -40,10 +41,11 @@ export function DeckPage({ deck }: { deck: Deck }) {
   const saved = savedSession(deck.id);
   const picked = count ? Math.min(count, usable) : usable;
 
-  const start = () => {
-    const q = new URLSearchParams({ n: String(count) });
-    if (pick !== 'all') q.set('f', pick);
-    if (topics.includes(topic)) q.set('c', topic);
+  /** Có only thì học hết chủ đề đó, bỏ qua các bộ lọc bên dưới. */
+  const start = (only?: string) => {
+    const q = new URLSearchParams({ n: only ? '0' : String(count) });
+    if (!only && pick !== 'all') q.set('f', pick);
+    if (only || topics.includes(topic)) q.set('c', only || topic);
     if (mode === 'exam' && secs) q.set('s', String(secs));
     if (mode === 'tf' && timer) q.set('t', '1');
     if (mode === 'flash' && reversed) q.set('r', '1');
@@ -59,7 +61,10 @@ export function DeckPage({ deck }: { deck: Deck }) {
         <div className="btns"><Btn onClick={() => go(`/deck/${deck.id}/edit`)}>Sửa bộ thẻ</Btn><DeleteDeck deck={deck} /></div>
       </div>
       <MasteryBar {...stats} />
-      <p className="legend"><span className="k">{stats.known} đã thuộc</span><span className="l">{stats.learning} cần học lại</span><span className="f">{stats.fresh} chưa học</span></p>
+      <div className="row-head">
+        <p className="legend"><span className="k">{stats.known} đã thuộc</span><span className="l">{stats.learning} cần học lại</span><span className="f">{stats.fresh} chưa học</span></p>
+        {stats.fresh < stats.total && <ResetProgress deck={deck} />}
+      </div>
 
       {saved && (
         <section className="resume" aria-label="Lượt đang học dở">
@@ -78,6 +83,22 @@ export function DeckPage({ deck }: { deck: Deck }) {
         ))}
       </fieldset>
 
+      {topics.length > 1 && (
+        <section className="by-topic">
+          <h2>Tiến độ theo chủ đề</h2>
+          <p className="hint">Bấm “Học” để học hết một chủ đề bằng kiểu đang chọn: {MODE_NAME[mode]}.</p>
+          <ul>{topics.map((t) => {
+            const own = cards.filter((c) => topicOf(c) === t), s = deckStats(own, progress, 0);
+            return (
+              <li key={t}>
+                <b>{t}</b><MasteryBar {...s} /><span>{Math.round((s.known / s.total) * 100)}%</span>
+                <Btn size="small" disabled={!enough || !inMode.some((c) => topicOf(c) === t)} onClick={() => start(t)}>Học<span className="sr"> chủ đề {t}</span></Btn>
+              </li>
+            );
+          })}</ul>
+        </section>
+      )}
+
       <div className="opts">
         {topics.length > 0 && <Select key={`c${mode}${topics.join()}${inMode.length}`} label="Chủ đề" value={topic} onChange={setTopic}
           options={[['', `Tất cả (${inMode.length})`], ...topics.map((t): [string, string] => [t, `${t} (${inMode.filter((c) => topicOf(c) === t).length})`])]} />}
@@ -93,7 +114,7 @@ export function DeckPage({ deck }: { deck: Deck }) {
       </div>
 
       <div className="start">
-        <BigButton onClick={start} disabled={!enough || !usable}>{mode === 'exam' ? 'Bắt đầu thi' : 'Bắt đầu học'}</BigButton>
+        <BigButton onClick={() => start()} disabled={!enough || !usable}>{mode === 'exam' ? 'Bắt đầu thi' : 'Bắt đầu học'}</BigButton>
         {enough && !usable && <p>Không có thẻ nào khớp với lựa chọn ở trên.</p>}
         {mode === 'exam' && enough && usable > 0 && <p>{picked} câu{secs > 0 && `, làm trong ${(picked * secs / 60).toLocaleString('vi', { maximumFractionDigits: 1 })} phút`}</p>}
         {!enough && <p>Kiểu học này cần ít nhất {MIN_CARDS[mode]} thẻ có đủ hai mặt. <a href={`#/deck/${deck.id}/edit`}>Thêm thẻ</a></p>}
